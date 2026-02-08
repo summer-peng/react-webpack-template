@@ -2,6 +2,7 @@ import path from "path"
 import { fileURLToPath } from "url"
 import HtmlWebpackPlugin from "html-webpack-plugin"
 import { merge } from "webpack-merge"
+import createEnvSubstPlugin from "./env-subst-plugin.js"
 import common from "./webpack.common.mjs"
 
 // __filename and __dirname equivalents in ESM
@@ -24,6 +25,13 @@ export default merge(common, {
   plugins: [
     new HtmlWebpackPlugin({
       template: "./public/index.html",
+    }),
+    createEnvSubstPlugin({
+      variable: {
+        ENV: "local",
+        API_BASE_URL: "my-localhost",
+        SENTRY_DSN: "",
+      },
     }),
   ],
   // Add development-only plugins (e.g., React Refresh Webpack Plugin) here

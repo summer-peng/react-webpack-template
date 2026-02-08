@@ -7,7 +7,7 @@ export default merge(common, {
   devtool: "source-map", // Recommended for production
   plugins: [
     new HtmlWebpackPlugin({
-      template: "./public/index.html.template",
+      template: "./public/index.html",
     }),
   ],
   // Add production-only plugins (e.g., MiniCssExtractPlugin) here

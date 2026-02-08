@@ -1,6 +1,5 @@
 import path from "path"
 import { fileURLToPath } from "url"
-import HtmlWebpackPlugin from "html-webpack-plugin"
 
 // __filename and __dirname equivalents in ESM
 const __filename = fileURLToPath(import.meta.url)
